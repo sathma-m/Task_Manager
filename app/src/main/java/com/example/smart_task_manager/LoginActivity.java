@@ -46,7 +46,7 @@ public class LoginActivity extends AppCompatActivity {
                 return;
             }
 
-            // 🔥 Firebase Login
+            // Firebase Login
             mAuth.signInWithEmailAndPassword(email, password)
                     .addOnCompleteListener(task -> {
                         if (task.isSuccessful()) {

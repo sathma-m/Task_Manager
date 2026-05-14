@@ -50,17 +50,17 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
 
         holder.checkComplete.setOnCheckedChangeListener(null);
 
-        // ✅ set checkbox state
+        // set checkbox state
         holder.checkComplete.setChecked(task.isCompleted());
 
-        // ✅ strike-through
+        // strike-through
         if (task.isCompleted()) {
             holder.tvTask.setPaintFlags(holder.tvTask.getPaintFlags() | Paint.STRIKE_THRU_TEXT_FLAG);
         } else {
             holder.tvTask.setPaintFlags(0);
         }
 
-        // ✅ checkbox click
+        // checkbox click
         holder.checkComplete.setOnCheckedChangeListener((buttonView, isChecked) -> {
 
             db.collection("users")
@@ -74,7 +74,7 @@ public class TaskAdapter extends RecyclerView.Adapter<TaskAdapter.TaskViewHolder
                     });
         });
 
-        // 🔴 DELETE
+        // DELETE
         holder.btnDelete.setOnClickListener(v -> {
 
             if (task.getId() == null) {

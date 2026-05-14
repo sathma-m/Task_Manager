@@ -21,7 +21,7 @@
     <EditText
         android:id="@+id/etName"
         android:hint="Child name"
-        android:textColor="#000000"
+        android:textColor="#D9D9D9"
         android:textColorHint="#888888"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -32,7 +32,7 @@
     <EditText
         android:id="@+id/etEmail"
         android:hint="Email address"
-        android:textColor="#000000"
+        android:textColor="#D9D9D9"
         android:textColorHint="#888888"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -44,7 +44,7 @@
     <EditText
         android:id="@+id/etPassword"
         android:hint="Password"
-        android:textColor="#000000"
+        android:textColor="#D9D9D9"
         android:textColorHint="#888888"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -56,7 +56,7 @@
     <EditText
         android:id="@+id/etConfirmPassword"
         android:hint="Confirm password"
-        android:textColor="#000000"
+        android:textColor="#D9D9D9"
         android:textColorHint="#888888"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

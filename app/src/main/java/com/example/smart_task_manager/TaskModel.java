@@ -4,7 +4,7 @@ public class TaskModel {
 
     private String id;
     private String text;
-    private boolean isCompleted; // ✅ NEW
+    private boolean isCompleted; // NEW
 
     public TaskModel() {}
 

@@ -45,7 +45,7 @@ public class HomeActivity extends AppCompatActivity {
         recyclerView = findViewById(R.id.recyclerView);
         btnAdd = findViewById(R.id.btnAdd);
 
-        // 🔥 INIT FIREBASE FIRST
+        // Init firebase first
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
 
@@ -58,7 +58,7 @@ public class HomeActivity extends AppCompatActivity {
 
         taskList = new ArrayList<>();
 
-        // 🔥 NOW PASS CORRECT VALUES
+        // NOW PASS CORRECT VALUES
         adapter = new TaskAdapter(taskList, this, db, userId);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
         recyclerView.setAdapter(adapter);
@@ -73,7 +73,7 @@ public class HomeActivity extends AppCompatActivity {
         });
     }
 
-    // 🔥 LOAD TASKS
+    // LOAD TASKS
     private void loadTasks() {
         db.collection("users")
                 .document(userId)
@@ -89,7 +89,7 @@ public class HomeActivity extends AppCompatActivity {
                         String text = doc.getString("text");
                         Boolean completed = doc.getBoolean("isCompleted");
 
-                        if (completed == null) completed = false; // ✅ safe
+                        if (completed == null) completed = false; // safe
 
                         taskList.add(new TaskModel(id, text, completed));
                     }
@@ -101,7 +101,7 @@ public class HomeActivity extends AppCompatActivity {
                 );
     }
 
-    // 🔥 ADD DIALOG
+    // ADD DIALOG
     private void showAddDialog() {
 
         AlertDialog.Builder builder = new AlertDialog.Builder(this);
@@ -143,12 +143,12 @@ public class HomeActivity extends AppCompatActivity {
         btnCancel.setOnClickListener(v -> dialog.dismiss());
     }
 
-    // 🔥 SAVE TASK
+    // SAVE TASK
     private void saveTask(String task) {
 
         Map<String, Object> map = new HashMap<>();
         map.put("text", task);
-        map.put("isCompleted", false); // ✅ NEW
+        map.put("isCompleted", false); // NEW
 
         db.collection("users")
                 .document(userId)

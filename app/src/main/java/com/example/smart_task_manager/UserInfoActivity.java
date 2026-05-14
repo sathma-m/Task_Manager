@@ -47,7 +47,7 @@ public class UserInfoActivity extends AppCompatActivity {
         btnDeveloper = findViewById(R.id.btnDeveloper);
         btnLogout = findViewById(R.id.btnLogout);
 
-        // 🔥 Firebase init
+        // Firebase init
         mAuth = FirebaseAuth.getInstance();
         db = FirebaseFirestore.getInstance();
 
@@ -58,19 +58,19 @@ public class UserInfoActivity extends AppCompatActivity {
             Toast.makeText(this, "User not logged in", Toast.LENGTH_SHORT).show();
         }
 
-        // 🔹 Developer Info
+        //  Developer Info
         btnDeveloper.setOnClickListener(v -> {
             startActivity(new Intent(UserInfoActivity.this, DeveloperInfoActivity.class));
         });
 
-        // 🔹 Logout
+        //  Logout
         btnLogout.setOnClickListener(v -> showLogoutDialog());
 
-        // 🔹 Edit (for now just toast)
+        //  Edit (for now just toast)
         btnEdit.setOnClickListener(v -> showEditDialog());
     }
 
-    // 🔥 Load user data from Firestore
+    //  Load user data from Firestore
     private void loadUserData() {
         db.collection("users")
                 .document(userId)
@@ -121,7 +121,7 @@ public class UserInfoActivity extends AppCompatActivity {
         Button btnOk = view.findViewById(R.id.btnOk);
         Button btnCancel = view.findViewById(R.id.btnCancel);
 
-        // 🔥 Pre-fill current data
+        // Pre-fill current data
         etName.setText(tvName.getText().toString());
         etEmail.setText(tvEmail.getText().toString());
 
@@ -140,7 +140,7 @@ public class UserInfoActivity extends AppCompatActivity {
                 return;
             }
 
-            // 🔥 Update Firestore
+            // Update Firestore
             updateUserData(newName, newEmail);
 
             dialog.dismiss();
@@ -195,14 +195,14 @@ public class UserInfoActivity extends AppCompatActivity {
         Button btnOk = view.findViewById(R.id.btnOk);
         Button btnCancel = view.findViewById(R.id.btnCancel);
 
-        // ✅ LOGOUT
+        // LOGOUT
         btnOk.setOnClickListener(v -> {
             mAuth.signOut();
             startActivity(new Intent(UserInfoActivity.this, LoginActivity.class));
             finish();
         });
 
-        // ❌ CANCEL
+        //  CANCEL
         btnCancel.setOnClickListener(v -> dialog.dismiss());
     }
 }

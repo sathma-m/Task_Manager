@@ -65,15 +65,15 @@ public class SignupActivity extends AppCompatActivity {
                 return;
             }
 
-            // 🔥 STEP 1: Create account
+            //  STEP 1: Create account
             mAuth.createUserWithEmailAndPassword(email, password)
                     .addOnCompleteListener(task -> {
                         if (task.isSuccessful()) {
 
-                            // 🔥 STEP 2: Get user ID
+                            // STEP 2: Get user ID
                             String userId = mAuth.getCurrentUser().getUid();
 
-                            // 🔥 STEP 3: Save name + email to Firestore
+                            // STEP 3: Save name + email to Firestore
                             Map<String, Object> user = new HashMap<>();
                             user.put("name", name);
                             user.put("email", email);
